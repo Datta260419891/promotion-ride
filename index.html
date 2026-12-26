@@ -422,19 +422,19 @@ function buildWorld(){
     var cw=256,chh=128,c=document.createElement('canvas'); c.width=cw; c.height=chh;
     var x=c.getContext('2d');
     for(var i=0;i<26;i++){
-      var cx=40+Math.random()*(cw-80), cy=40+Math.random()*(chh-70), r=18+Math.random()*30;
+      var cx=50+Math.random()*(cw-100), cy=50+Math.random()*(chh-90), r=10+Math.random()*16;
       var g=x.createRadialGradient(cx,cy,0,cx,cy,r);
-      g.addColorStop(0,'rgba(255,255,255,.85)'); g.addColorStop(1,'rgba(255,255,255,0)');
+      g.addColorStop(0,'rgba(255,255,255,.75)'); g.addColorStop(.55,'rgba(255,255,255,.35)'); g.addColorStop(1,'rgba(255,255,255,0)');
       x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r,0,6.3); x.fill();
     }
     var tex=new THREE.CanvasTexture(c); tex.colorSpace=THREE.SRGBColorSpace;
-    var mat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.55,depthWrite:false,fog:false});
+    var mat=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.42,depthWrite:false,fog:false});
     for(var k=0;k<34;k++){
       var sp=new THREE.Sprite(mat);
       var d=Math.random()*(END_D+400), lat=(Math.random()-0.5)*900;
       var p=pathP(d), r=pathR(d);
       sp.position.set(p.x+r.x*lat, 150+Math.random()*160, p.z+r.z*lat);
-      var sc=45+Math.random()*70; sp.scale.set(sc,sc*0.42,1);
+      var sc=40+Math.random()*55; sp.scale.set(sc,sc*0.4,1);
       scene.add(sp);
     }
     var sunTex=(function(){
@@ -445,7 +445,7 @@ function buildWorld(){
       y.fillStyle=g2; y.fillRect(0,0,128,128); return new THREE.CanvasTexture(s2);
     })();
     var sm=new THREE.Sprite(new THREE.SpriteMaterial({map:sunTex,transparent:true,depthWrite:false,fog:false}));
-    sm.position.set(420,430,-980); sm.scale.set(180,180,1); scene.add(sm);
+    sm.position.set(470,560,-1000); sm.scale.set(120,120,1); scene.add(sm);
   })();
 
   scene.add(new THREE.HemisphereLight(0xdff0ff,0x35502c,1.05));
@@ -601,8 +601,8 @@ function buildWorld(){
 
     /* gate gantry over the road */
     var gp=pathP(d), gr=pathR(d), gt=pathT(d);
-    var bar=new THREE.Mesh(new THREE.BoxGeometry(16.4,0.34,0.34),
-      new THREE.MeshBasicMaterial({color:0x6fe3ff,transparent:true,opacity:0.55}));
+    var bar=new THREE.Mesh(new THREE.BoxGeometry(15.4,0.2,0.2),
+      new THREE.MeshBasicMaterial({color:0x6fe3ff,transparent:true,opacity:0.42}));
     bar.position.set(gp.x,8.6,gp.z);
     bar.rotation.y=Math.atan2(-gt.x,-gt.z);
     scene.add(bar);
